@@ -21,7 +21,9 @@ Dexie manages the local IndexedDB database `my-gym`. Each set edit and workout n
 
 ## Scope
 
-Includes the Monday workout from the supplied conversation, set tracking with additional sets, rest timer, history, notes, backup export/import, and generated offline service worker. Other days deliberately have no invented workouts. Exercise media, program editing, progress charts, body weight tracking and cloud sync are not implemented yet.
+Includes all five days of the user-supplied V3.1 program (30 exercises, 85 planned sets), an optional two-set introductory mode, warmup tracking, configurable rest timer, and a local program editor. Exercises, set counts and repetition targets can be changed per day. Each new workout stores its own exercise snapshot so later edits never relabel history. Existing Monday-only records retain their original exercise names. Database schema 2 adds settings without rewriting existing workouts. Backup format 2 includes the program; version 1 backups remain supported. Import adds missing workouts and, after confirmation, restores the program from the backup.
+
+Exercise media, progress charts, body weight tracking and scheduled supplement reminders are not implemented yet.
 
 Production build generates the manifest, install icons and service worker through vite-plugin-pwa (https://github.com/vite-pwa/vite-plugin-pwa). Serve `dist` over HTTPS for phone installation. Load online once before using offline. Updates activate after existing app tabs close, avoiding mid-workout reloads. GitHub Actions builds, tests and deploys main to https://olehrovenskyi.github.io/my-gym/. GitHub Pages is enabled for this public repository.
 

@@ -6,3 +6,7 @@ main{padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(140px
 .add-set{width:100%;margin-top:12px;background:transparent;color:#c6f16c;border-style:dashed}
 
 .week{grid-template-columns:repeat(5,1fr)}.schedule{font-size:14px;line-height:1.7;margin-top:-8px;margin-bottom:24px}
+
+.plan-row{display:flex;gap:16px;justify-content:space-between;padding:16px 0;border-bottom:1px solid #303a31;line-height:1.5}.plan-row strong{min-width:100px;text-align:right;color:#c6f16c}.intro{display:flex;gap:12px;align-items:center;line-height:1.5;margin-top:20px}.intro input{width:22px;height:22px;flex-shrink:0;accent-color:#c6f16c}.warmup{display:block;width:100%;margin-top:20px}.warmup[aria-pressed=true]{color:#c6f16c}.rest-setting{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:16px}.rest-setting select{font:inherit;background:#182019;color:#edf1e9;padding:12px;border-radius:12px;border:1px solid #56624e}
+
+.edit-input{display:block;width:100%;min-width:0;padding:12px;margin:10px 0 16px;background:#101611;border:1px solid #3d493f;border-radius:10px;color:#edf1e9}.edit-grid{display:grid;grid-template-columns:1fr 2fr;gap:14px}nav{flex-wrap:wrap}nav button{font-size:14px;min-width:70px}
