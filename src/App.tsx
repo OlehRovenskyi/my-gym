@@ -24,7 +24,7 @@ export default function App() {
  async function restore(file?: File) { if (!file) return; await run(async () => { const rows = parseBackup(await file.text()); await db.transaction('rw', db.workouts, async () => { for (const row of rows) { if (!(await db.workouts.get(row.id))) await db.workouts.add(row) } }); setNotice('Копію імпортовано. Наявні тренування збережено.') }) }
  const total = active?.sets.flat().length ?? 17
  const completed = active?.sets.flat().filter(s => s.done).length ?? 0
- return <main><header><a className="brand" href="/">my gym<span>●</span></a><span className="private">Твій особистий простір</span></header>
+ return <main><header><a className="brand" href={import.meta.env.BASE_URL}>my gym<span>●</span></a><span className="private">Твій особистий простір</span></header>
  <nav aria-label="Основна навігація">{[['workout','Тренування'],['history','Історія'],['data','Мої дані']].map(([id,label]) => <button key={id} className={tab===id?'selected':''} onClick={()=>setTab(id)}>{label}</button>)}</nav>
  {error && <p role="alert" className="error">{error}</p>}{notice && <p role="status" className="notice">{notice}</p>}
  {tab==='workout' && <><div className="eyebrow">КРОК ЗА КРОКОМ</div><h1>Час для себе.</h1><p className="subtitle">Твоя програма. Твій темп.</p><div className="week">{days.map((d,i)=><button key={d} disabled={Boolean(active)} aria-pressed={(active ? 0 : day)===i} className={(active ? 0 : day)===i?'selected':''} onClick={()=>setDay(i)}>{d}</button>)}</div><p className="schedule">Пн–Пт · зал &nbsp; / &nbsp; Сб · відпочинок &nbsp; / &nbsp; Нд · бокс</p>
