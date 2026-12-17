@@ -38,3 +38,12 @@ export function backupProgram(text: string): DayPlan[] | undefined {
  const data = JSON.parse(text)
  return data.program === undefined ? undefined : validateProgram(data.program)
 }
+
+export async function cancelWorkout(id: string) {
+ return db.transaction('rw', db.workouts, async () => {
+  const workout = await db.workouts.get(id)
+  if (!workout || workout.completedAt) return false
+  await db.workouts.delete(id)
+  return true
+ })
+}

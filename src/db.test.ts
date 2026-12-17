@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto'
 import { afterEach, expect, test } from 'vitest'
-import { db, newWorkout, parseBackup } from './db'
+import { db, cancelWorkout, newWorkout, parseBackup } from './db'
 afterEach(async () => { await db.workouts.clear() })
 test('sets and notes survive database close and reopen', async () => {
  const w = newWorkout(); w.sets[0][0] = { weight: '32.5', reps: '12', done: true }; w.discomfort = 'note';
@@ -60,4 +60,14 @@ test('custom plans persist without changing previous workout snapshots', async (
  expect(backupProgram(text)).toEqual(custom)
  expect(()=>backupProgram(JSON.stringify({program:[]}))).toThrow()
  await db.settings.clear()
+})
+
+test('cancellation removes only the selected unfinished session and protects completed history', async () => {
+ const draft = newWorkout(3)
+ draft.sets[0][0].done = true
+ const finished = {...newWorkout(2), completedAt: new Date().toISOString()}
+ await db.workouts.bulkAdd([draft, finished])
+ expect(await cancelWorkout(draft.id)).toBe(true)
+ expect(await cancelWorkout(finished.id)).toBe(false)
+ expect(await db.workouts.toArray()).toEqual([finished])
 })
